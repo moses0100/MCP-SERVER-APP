@@ -1,0 +1,19 @@
+{
+  "name": "mcp-server-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "xmcp build",
+    "dev": "xmcp dev",
+    "start": "node dist/http.js"
+  },
+  "dependencies": {
+    "xmcp": "latest",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@xmcp-dev/compiler": "^1.15.0",
+    "typescript": "^5.7.2"
+  }
+}
