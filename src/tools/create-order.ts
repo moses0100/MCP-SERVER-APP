@@ -4,6 +4,8 @@ import { type InferSchema, type ToolMetadata } from "xmcp";
 const BASE_URL = "https://backend.codingthailand.com";
 
 export const schema = {
+  paymentType: z.enum(["cash", "card", "transfer"]).describe("ประเภทการชำระเงิน"),
+  notes: z.string().optional().describe("หมายเหตุคำสั่งซื้อ"),
   items: z.array(z.object({
     productId: z.number().describe("รหัสสินค้า"),
     quantity: z.number().describe("จำนวน"),
@@ -21,12 +23,12 @@ export const metadata: ToolMetadata = {
   },
 };
 
-export default async function createOrder({ items }: InferSchema<typeof schema>) {
+export default async function createOrder({ paymentType, notes, items }: InferSchema<typeof schema>) {
   try {
     const res = await fetch(`${BASE_URL}/v2/orders`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ items }),
+      body: JSON.stringify({ paymentType, notes, items }),
     });
 
     if (!res.ok) {
