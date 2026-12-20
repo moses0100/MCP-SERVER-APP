@@ -33,7 +33,7 @@ export default async function getProductByBarcode({ barcode }: InferSchema<typeo
     const product = await res.json();
 
     return {
-      structuredContent: product,
+      // structuredContent: product, // optional
       content: [
         {
           type: "text" as const,
